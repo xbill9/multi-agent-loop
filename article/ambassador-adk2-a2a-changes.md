@@ -1,6 +1,6 @@
-# ADK 2.0 and A2A 1.x: What Changed for a Multi-Agent System on Google Cloud
+# ADK 2.0 and A2A 1.x: What changed for a multi-agent system on Google Cloud
 
-This article walks through the changes between the previous releases of the Agent Development Kit (google-adk 1.x) and the A2A Python SDK (a2a-sdk 0.3) and the current ones (google-adk 2.15 and a2a-sdk 1.3), as they apply to a working multi-agent system. The system is the one from Google's "Building a Multi-Agent System" codelab: a researcher, a judge and a content builder, each served over A2A, and an orchestrator that loops research and review before writing a course. Every change below comes from the installed packages of both releases and from runs of the system in Cloud Shell and on Cloud Run.
+This article walks through the changes between the previous releases of the Agent Development Kit (google-adk 1.x) and the A2A Python SDK (a2a-sdk 0.3) and the current ones (google-adk 2.15 and a2a-sdk 1.3), as they apply to a working multi-agent system. The system is the one from Google's "Building a Multi-Agent System" codelab: a researcher, a judge, and a content builder, each served over A2A, and an orchestrator that loops research and review before writing a course. Every change below comes from the installed packages of both releases and from runs of the system in Cloud Shell and on Cloud Run.
 
 Updated codelab: https://xbill9.github.io/multi-agent-loop/building-a-multi-agent-system-adk2/
 
@@ -8,9 +8,9 @@ Code: https://github.com/xbill9/multi-agent-loop
 
 ---
 
-#### The Short Version
+#### The short version
 
-The agent definitions carry over: `Agent`, `SequentialAgent`, `LoopAgent`, a custom `BaseAgent`, `RemoteA2aAgent` and a Pydantic `output_schema` all run on ADK 2.15 with the same code. The changes land in three places: how ADK serves an agent over A2A, the shape of A2A objects in the 1.x SDK, and packaging.
+The agent definitions carry over: `Agent`, `SequentialAgent`, `LoopAgent`, a custom `BaseAgent`, `RemoteA2aAgent`, and a Pydantic `output_schema` all run on ADK 2.15 with the same code. The changes land in three places: how ADK serves an agent over A2A, the shape of A2A objects in the 1.x SDK, and packaging.
 
 | | Previous release | Current release |
 | :--- | :--- | :--- |
@@ -24,7 +24,7 @@ The agent definitions carry over: `Agent`, `SequentialAgent`, `LoopAgent`, a cus
 
 ---
 
-#### ADK 2.0: What Changed
+#### ADK 2.0: What changed
 
 **1. Python 3.11 and google-genai 2.x.** ADK 2.15 declares `Requires-Python: >=3.11` and moves to google-genai 2.x. A project that keeps `requires-python = ">=3.10"` fails to resolve with current fastapi when the container build runs `uv sync`, because uv resolves for every Python version the project allows:
 
@@ -34,7 +34,7 @@ error: No solution found when resolving dependencies for split (markers: python_
 
 Setting `requires-python = ">=3.11"` in each service's `pyproject.toml` and running `uv lock` fixes the Cloud Build step.
 
-**2. One ADK release for both A2A versions.** ADK 2's `a2a` extra accepts a2a-sdk from 0.3.4 up to, but excluding, 2.0. ADK reaches the SDK through `google.adk.a2a._compat`, which has helpers such as `parse_agent_card`, `a2a_to_dict`, `make_text_part` and `attach_a2a_routes_to_app`. ADK 1.x imported `A2AStarletteApplication` from `a2a.server.apps` directly; ADK 2 calls `_compat.attach_a2a_routes_to_app(app, ..., prefix=...)` instead. Its docstring calls it the "single point of divergence between a2a-sdk 0.3.x and 1.x", and each helper branches on `IS_A2A_V1`. Code that serves agents itself can use the same helpers; the leading underscore marks the module as private, so a project that relies on it should set a minimum ADK version.
+**2. One ADK release for both A2A versions.** ADK 2's `a2a` extra accepts a2a-sdk from 0.3.4 up to, but excluding, 2.0. ADK reaches the SDK through `google.adk.a2a._compat`, which has helpers such as `parse_agent_card`, `a2a_to_dict`, `make_text_part`, and `attach_a2a_routes_to_app`. ADK 1.x imported `A2AStarletteApplication` from `a2a.server.apps` directly; ADK 2 calls `_compat.attach_a2a_routes_to_app(app, ..., prefix=...)` instead. Its docstring calls it the "single point of divergence between a2a-sdk 0.3.x and 1.x", and each helper branches on `IS_A2A_V1`. Code that serves agents itself can use the same helpers; the leading underscore marks the module as private, so a project that relies on it should set a minimum ADK version.
 
 **3. A folder with `agent.py` is a single agent, named after the folder.** ADK 2's FastAPI server checks whether the agents directory is itself an agent:
 
@@ -84,9 +84,9 @@ adk run agents/judge "Topic: Tokyo. Findings: Tokyo is a city."
 
 ---
 
-#### A2A 1.x: What Changed
+#### A2A 1.x: What changed
 
-**1. Types are protobuf messages.** a2a-sdk 0.3 defined `AgentCard`, `Message` and the rest as Pydantic models. In 1.x they are generated protobuf classes in `a2a.types.a2a_pb2`, so `agent_card.model_dump_json()` raises `AttributeError`. ADK's helper converts either version to a dict:
+**1. Types are protobuf messages.** a2a-sdk 0.3 defined `AgentCard`, `Message`, and the rest as Pydantic models. In 1.x they are generated protobuf classes in `a2a.types.a2a_pb2`, so `agent_card.model_dump_json()` raises `AttributeError`. ADK's helper converts either version to a dict:
 
 ```python
 card_json = json.dumps(_compat.a2a_to_dict(agent_card), indent=2)
@@ -96,7 +96,7 @@ card_json = json.dumps(_compat.a2a_to_dict(agent_card), indent=2)
 
 | a2a-sdk 0.3.26 | a2a-sdk 1.3.1 |
 | :--- | :--- |
-| `url`, `preferred_transport`, `additional_interfaces`, `protocol_version` | `supported_interfaces` (each with `url`, `protocol_binding`, `protocol_version`, `tenant`) |
+| `url`, `preferred_transport`, `additional_interfaces`, `protocol_version` | `supported_interfaces` (each with `url`, `protocol_binding`, `protocol_version`, and `tenant`) |
 | `supports_authenticated_extended_card` | `capabilities.extended_agent_card` |
 | `security` | `security_requirements` |
 | `capabilities.state_transition_history` | removed |
@@ -121,9 +121,9 @@ for iface in card.get("supportedInterfaces", []):
 
 **4. Server routes replace server apps.** 0.3 shipped application classes under `a2a.server.apps` (`starlette_app.py`, `fastapi_app.py`). 1.x ships route builders under `a2a.server.routes`, for JSON-RPC and for REST (`jsonrpc_routes.py`, `rest_routes.py`, `agent_card_routes.py`). The JSON-RPC dispatcher imports `a2a.compat.v0_3.jsonrpc_adapter`, the SDK's adapter for 0.3 JSON-RPC requests.
 
-**5. Enum values and parts.** Task states move from strings such as `completed` and `input-required` to `TASK_STATE_COMPLETED` and `TASK_STATE_INPUT_REQUIRED`. The 0.3 `TextPart`, `FilePart` and `DataPart`, each tagged by `kind`, become one `Part` with `text`, `raw`, `url`, `data`, `filename`, `media_type` and `metadata` fields. ADK's `_compat.make_text_part` and `_compat.part_text` work on both.
+**5. Enum values and parts.** Task states move from strings such as `completed` and `input-required` to `TASK_STATE_COMPLETED` and `TASK_STATE_INPUT_REQUIRED`. The 0.3 `TextPart`, `FilePart`, and `DataPart`, each tagged by `kind`, become one `Part` with `text`, `raw`, `url`, `data`, `filename`, `media_type`, and `metadata` fields. ADK's `_compat.make_text_part` and `_compat.part_text` work on both.
 
-**6. The HTTP server needs an extra.** a2a-sdk 1.x lists `sse-starlette` only under the `all`, `fastapi` and `http-server` extras, and the A2A routes import it when they load. A container built from plain `a2a-sdk` stops at startup on Cloud Run:
+**6. The HTTP server needs an extra.** a2a-sdk 1.x lists `sse-starlette` only under the `all`, `fastapi`, and `http-server` extras, and the A2A routes import it when they load. A container built from plain `a2a-sdk` stops at startup on Cloud Run:
 
 ```
   File "/opt/venv/lib/python3.12/site-packages/a2a/compat/v0_3/jsonrpc_adapter.py", line 6, in <module>
@@ -134,7 +134,7 @@ Each agent now depends on `a2a-sdk[http-server]>=1.3.1`, which matches what ADK 
 
 ---
 
-#### The Result on Google Cloud
+#### The result on Google Cloud
 
 The four agents and the web app were deployed to Cloud Run in `us-central1` from source. The agents accept only authenticated calls, and the orchestrator reaches them with Google ID tokens. One prompt to the public web app, then each agent card fetched with no credentials:
 
@@ -150,7 +150,7 @@ orchestrator unauth: 403
 
 ---
 
-#### 🔎 Tip: Build the Container Before Deploying
+#### Tip: Build the container before deploying
 
 A workstation Python that already has `sse-starlette` installed for another project runs the agents either way. Building one agent image locally and starting it shows a missing extra in about a minute. The agent folders link to shared files, so build from a tar that follows the links, the way `gcloud run deploy --source` uploads them:
 
@@ -160,7 +160,7 @@ tar -chC agents/researcher --exclude=__pycache__ . | docker build -t researcher 
 
 ---
 
-#### 🔎 Tip: Remote Replies Arrive Twice Over A2A
+#### Tip: Remote replies arrive twice over A2A
 
 With ADK 2.15 and a2a-sdk 1.3, each remote agent's reply reaches the orchestrator as two events with the same text: an in-progress update whose part has `thought: true`, then the final message. A client that joins the text of every event shows each answer twice. The codelab's web app skips parts with `thought: true` and returns the content builder's final text.
 
@@ -168,12 +168,12 @@ With ADK 2.15 and a2a-sdk 1.3, each remote agent's reply reaches the orchestrato
 
 #### Summary
 
-- 🟢 The agent code, including `LoopAgent`, `SequentialAgent`, a custom `BaseAgent`, `RemoteA2aAgent` and `output_schema`, runs on ADK 2.15 as written
-- 🟢 ADK's `_compat` helpers serve and read A2A objects on a2a-sdk 0.3 and 1.x
-- 🟢 Agent cards serve at `/a2a/agent` on every service, locally and on Cloud Run
-- ⚠️ ADK 2 names a single-agent folder's A2A path after the folder
-- ⚠️ A2A 1.x cards keep endpoints in `supportedInterfaces`; code that reads or rewrites `url` needs both
-- ❌ `requires-python = ">=3.10"` fails in Cloud Build, and plain `a2a-sdk` fails at container start
+- Works: the agent code, including `LoopAgent`, `SequentialAgent`, a custom `BaseAgent`, `RemoteA2aAgent`, and `output_schema`, runs on ADK 2.15 as written
+- Works: ADK's `_compat` helpers serve and read A2A objects on a2a-sdk 0.3 and 1.x
+- Works: agent cards serve at `/a2a/agent` on every service, locally and on Cloud Run
+- Watch for: ADK 2 names a single-agent folder's A2A path after the folder
+- Watch for: A2A 1.x cards keep endpoints in `supportedInterfaces`; code that reads or rewrites `url` needs both
+- Fails: `requires-python = ">=3.10"` in Cloud Build, and plain `a2a-sdk` at container start
 
 The comparison uses google-adk 1.27.4 and a2a-sdk 0.3.26 downloaded from PyPI, against google-adk 2.15.0 and a2a-sdk 1.3.1 installed on Python 3.14.7. The system ran in Cloud Shell (Python 3.12.3) and on Cloud Run in one Google Cloud project, with `gemini-3-flash-preview` on Vertex AI. google-adk 2.15.1 and a2a-sdk 1.4.0 were released after these runs and were not tested.
 

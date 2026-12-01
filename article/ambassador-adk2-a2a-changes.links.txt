@@ -1,0 +1,2 @@
+review-doc = https://docs.google.com/document/d/1f_lL8zlwHvoFlZ1qWRTXE4ExsGaOMdTOd90MK2tC6nE/edit
+# discuss.google.dev Google Cloud Ambassador Articles: submitted 2026-12-01T15:05:32Z, pending moderator approval, tags ai-ml and google-cloud-ambassador. Add the topic URL here once it is live.

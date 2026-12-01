@@ -3,3 +3,4 @@ medium = https://medium.com/@xbill999/updating-googles-multi-agent-codelab-for-a
 substack = https://xbill9.substack.com/p/updating-googles-multi-agent-codelab
 repo = https://github.com/xbill9/multi-agent-loop
 linkedin-article = https://www.linkedin.com/pulse/updating-googles-multi-agent-codelab-adk-20-a2a-1x-william-mclean-rmfbc/
+ambassador-pending = discuss.google.dev Google Cloud Ambassador Articles, submitted 2026-12-01T15:05:32Z, awaiting moderator approval (tags ai-ml, google-cloud-ambassador)

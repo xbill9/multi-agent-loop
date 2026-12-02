@@ -158,6 +158,14 @@ A workstation Python that already has `sse-starlette` installed for another proj
 tar -chC agents/researcher --exclude=__pycache__ . | docker build -t researcher -
 ```
 
+On an Apple silicon Mac (M1, M2, M3, or later) or a Windows on Arm machine, Docker builds for the host's Arm architecture by default. Cloud Run supports the Linux x86_64 format, so add `--platform linux/amd64` to any image that you build locally and push to Artifact Registry:
+
+```bash
+tar -chC agents/researcher --exclude=__pycache__ . | docker build --platform linux/amd64 -t researcher -
+```
+
+A deploy with `gcloud run deploy --source`, which the codelab's `deploy.sh` uses, builds the image on Cloud Build, so the workstation's architecture doesn't affect it.
+
 ---
 
 #### Tip: Remote replies arrive twice over A2A

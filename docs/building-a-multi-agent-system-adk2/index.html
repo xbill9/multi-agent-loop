@@ -52,7 +52,7 @@
 <li>A Google Cloud project with billing turned on (workshop credits work)</li>
 <li>A browser; everything runs in Cloud Shell</li>
 </ul>
-<aside class="special"><p> This codelab is an update of Google&#39;s <a href="https://codelabs.developers.google.com/codelabs/production-ready-ai-roadshow/1-building-a-multi-agent-system/building-a-multi-agent-system" target="_blank">Building a Multi-Agent System</a> for google-adk 2.15 and a2a-sdk 1.3. The code is in <a href="https://github.com/xbill9/multi-agent-loop" target="_blank">xbill9/multi-agent-loop</a>. </p>
+<aside class="special"><p> This codelab is an update of Google&#39;s <a href="https://codelabs.developers.google.com/codelabs/production-ready-ai-roadshow/1-building-a-multi-agent-system/building-a-multi-agent-system" target="_blank">Building a Multi-Agent System</a> for google-adk 2.16 and a2a-sdk 1.3. The code is in <a href="https://github.com/xbill9/multi-agent-loop" target="_blank">xbill9/multi-agent-loop</a>. </p>
 </aside>
 
 
@@ -382,7 +382,7 @@ done
 </ul>
 <h2 is-upgraded>What changed for ADK 2.0</h2>
 <ul>
-<li>Dependencies are google-adk 2.15 and a2a-sdk 1.3, installed with pip on the current Python.</li>
+<li>Dependencies are google-adk 2.16 and a2a-sdk 1.3, installed with pip on the current Python.</li>
 <li>ADK 2.0 would serve an agent&#39;s A2A routes under its folder name. <code>shared/adk_app.py</code> mounts them at <code>/a2a/agent</code>, so the card addresses stay the same locally and on Cloud Run.</li>
 <li>a2a-sdk 1.x agent cards list addresses under <code>supportedInterfaces</code> instead of a single <code>url</code>, and <code>shared/a2a_utils.py</code> rewrites both forms.</li>
 <li><code>adk run</code> takes a message as an argument, so you can test an agent in one command.</li>

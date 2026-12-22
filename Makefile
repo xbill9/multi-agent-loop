@@ -31,8 +31,8 @@ lint:
 	ruff check --config codelab-complete/pyproject.toml --select E9,F --ignore F401,F541 codelab-complete codelab-starter
 	@echo "lint OK"
 
-# docs/ is generated; a fresh claat export must match it, apart from the two
-# files added by hand for GitHub Pages (index.html redirect and .nojekyll).
+# docs/ is generated; a fresh claat export must match it, apart from the
+# files added by hand: index.html redirect, .nojekyll and the qr/ images.
 # claat stamps codelab.json "updated" with the markdown's mtime in local time,
 # which differs per checkout, and creates an empty img/ that git cannot track.
 test:
@@ -41,7 +41,7 @@ test:
 	rm -rf $(TMP) && mkdir -p $(TMP)
 	claat export -o $(TMP) $(CODELAB)
 	find $(TMP) -type d -empty -delete
-	diff -r -I '"updated":' -x index.html -x .nojekyll $(TMP) docs
+	diff -r -I '"updated":' -x index.html -x .nojekyll -x qr $(TMP) docs
 	rm -rf $(TMP)
 	@echo "test OK"
 

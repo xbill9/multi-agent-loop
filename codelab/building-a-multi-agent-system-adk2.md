@@ -37,7 +37,7 @@ Each agent is its own service. The orchestrator talks to the other three over th
 * A browser; everything runs in Cloud Shell
 
 <aside class="positive">
-This codelab is an update of Google's <a href="https://codelabs.developers.google.com/codelabs/production-ready-ai-roadshow/1-building-a-multi-agent-system/building-a-multi-agent-system">Building a Multi-Agent System</a> for google-adk 2.15 and a2a-sdk 1.3. The code is in <a href="https://github.com/xbill9/multi-agent-loop">xbill9/multi-agent-loop</a>.
+This codelab is an update of Google's <a href="https://codelabs.developers.google.com/codelabs/production-ready-ai-roadshow/1-building-a-multi-agent-system/building-a-multi-agent-system">Building a Multi-Agent System</a> for google-adk 2.16 and a2a-sdk 1.3. The code is in <a href="https://github.com/xbill9/multi-agent-loop">xbill9/multi-agent-loop</a>.
 </aside>
 
 ## Claim credits and create a project
@@ -436,7 +436,7 @@ Use the region you deployed to if it differs.
 
 ### What changed for ADK 2.0
 
-* Dependencies are google-adk 2.15 and a2a-sdk 1.3, installed with pip on the current Python.
+* Dependencies are google-adk 2.16 and a2a-sdk 1.3, installed with pip on the current Python.
 * ADK 2.0 would serve an agent's A2A routes under its folder name. `shared/adk_app.py` mounts them at `/a2a/agent`, so the card addresses stay the same locally and on Cloud Run.
 * a2a-sdk 1.x agent cards list addresses under `supportedInterfaces` instead of a single `url`, and `shared/a2a_utils.py` rewrites both forms.
 * `adk run` takes a message as an argument, so you can test an agent in one command.

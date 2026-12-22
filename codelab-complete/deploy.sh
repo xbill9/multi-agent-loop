@@ -40,7 +40,7 @@ gcloud run deploy researcher \
   --no-allow-unauthenticated \
   --set-env-vars GOOGLE_CLOUD_PROJECT="${GOOGLE_CLOUD_PROJECT}" \
   --set-env-vars GOOGLE_GENAI_USE_VERTEXAI="true"
-RESEARCHER_URL=$(gcloud run services describe researcher --region $REGION --format='value(status.url)')
+RESEARCHER_URL=$(gcloud run services describe researcher --project $GOOGLE_CLOUD_PROJECT --region $REGION --format='value(status.url)')
 
 gcloud run deploy content-builder \
   --source agents/content_builder \
@@ -49,7 +49,7 @@ gcloud run deploy content-builder \
   --no-allow-unauthenticated \
   --set-env-vars GOOGLE_CLOUD_PROJECT="${GOOGLE_CLOUD_PROJECT}" \
   --set-env-vars GOOGLE_GENAI_USE_VERTEXAI="true"
-CONTENT_BUILDER_URL=$(gcloud run services describe content-builder --region $REGION --format='value(status.url)')
+CONTENT_BUILDER_URL=$(gcloud run services describe content-builder --project $GOOGLE_CLOUD_PROJECT --region $REGION --format='value(status.url)')
 
 gcloud run deploy judge \
   --source agents/judge \
@@ -58,7 +58,7 @@ gcloud run deploy judge \
   --no-allow-unauthenticated \
   --set-env-vars GOOGLE_CLOUD_PROJECT="${GOOGLE_CLOUD_PROJECT}" \
   --set-env-vars GOOGLE_GENAI_USE_VERTEXAI="true"
-JUDGE_URL=$(gcloud run services describe judge --region $REGION --format='value(status.url)')
+JUDGE_URL=$(gcloud run services describe judge --project $GOOGLE_CLOUD_PROJECT --region $REGION --format='value(status.url)')
 
 gcloud run deploy orchestrator \
   --source agents/orchestrator \
@@ -70,7 +70,7 @@ gcloud run deploy orchestrator \
   --set-env-vars CONTENT_BUILDER_AGENT_CARD_URL=$CONTENT_BUILDER_URL/a2a/agent/.well-known/agent-card.json \
   --set-env-vars GOOGLE_CLOUD_PROJECT="${GOOGLE_CLOUD_PROJECT}" \
   --set-env-vars GOOGLE_GENAI_USE_VERTEXAI="true"
-ORCHESTRATOR_URL=$(gcloud run services describe orchestrator --region $REGION --format='value(status.url)')
+ORCHESTRATOR_URL=$(gcloud run services describe orchestrator --project $GOOGLE_CLOUD_PROJECT --region $REGION --format='value(status.url)')
 
 gcloud run deploy course-creator \
   --source app \
